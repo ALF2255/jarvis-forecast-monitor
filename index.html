@@ -6,10 +6,26 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#111d2e;--border:#24354a;--text:#e9f1fb;--muted:#9aacc2;--cyan:#5eead4;--blue:#77aaff;--amber:#fbbf69}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:clamp(23px,4vw,36px);line-height:1.15;margin:5px 0}h2{font-size:17px;margin:0 0 12px}p{margin:0;color:var(--muted)}small,.muted{color:var(--muted)}.brand{letter-spacing:.18em;color:var(--cyan);font-size:11px;font-weight:800}.tag{border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--cyan);font-size:13px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}.actions,.filters,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.actions{justify-content:space-between}button,.pick,select{font:inherit;border:1px solid #3b506b;border-radius:8px;background:#1a2a3e;color:var(--text);padding:10px 14px;cursor:pointer}button:disabled,select:disabled{opacity:.45;cursor:default}.pick{background:var(--cyan);color:#08221f;font-weight:700;border-color:transparent;display:inline-block}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.pick:focus-within{outline:2px solid white;outline-offset:3px}.filters{margin:18px 0 5px}label.field{display:grid;gap:5px;flex:1;min-width:120px;color:var(--muted);font-size:12px}select{width:100%;font-size:14px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px;min-width:0}.kpi strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(20px,3vw,27px);line-height:1.4}.kpi small{display:block}.pos{color:var(--cyan)}.neg{color:#fca5a5}.chart-wrap{position:relative;min-width:0}canvas{display:block;width:100%;height:370px;touch-action:pan-y}.legend{font-size:12px;color:var(--muted);margin:8px 0 0}.legend label{display:flex;align-items:center;gap:6px;cursor:pointer}.swatch{display:inline-block;width:12px;height:4px;border-radius:2px}.tooltip{display:none;pointer-events:none;position:absolute;z-index:2;background:#0a1323f5;border:1px solid #405571;border-radius:8px;padding:10px 12px;color:var(--text);font:12px/1.6 system-ui;min-width:170px;max-width:100%;box-shadow:0 4px 20px #0005}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.status{margin-top:12px;font-size:13px;overflow-wrap:anywhere}.error{color:#fca5a5}.note{font-size:12px;margin:10px 0 0}footer{color:var(--muted);font-size:12px;margin:20px 0} @media(max-width:650px){main{padding:12px}.panel{padding:12px}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px}canvas{height:320px}.filters{gap:8px}.actions{align-items:flex-start}header{margin-bottom:14px}}
+ .cloudfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.cloudfields input{width:100%;padding:10px 12px;color:var(--text);background:#0b1524;border:1px solid #3b506b;border-radius:8px;font:inherit}.cloudfields input:disabled{opacity:.55}.cloudbuttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cloudbuttons button:first-child{background:var(--cyan);color:#08221f;font-weight:700;border-color:transparent}.cloudbuttons button:first-child:disabled{opacity:.45}.cloudstate{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.cloudstate p{font-size:13px}.cloudstatus{font-size:13px;margin-top:12px;overflow-wrap:anywhere}.cloudfields[hidden],.cloudbuttons[hidden]{display:none}@media(max-width:650px){.cloudfields{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
-<header><div><div class="brand">ELITE AI MARKET · JARVIS</div><h1>Forecast Monitor</h1><p>Prognose und tatsächlicher Kurs im Vergleich</p></div><div class="tag">V1.0 · Lokaler Datenimport</div></header>
+<header><div><div class="brand">ELITE AI MARKET · JARVIS</div><h1>Forecast Monitor</h1><p>Prognose und tatsächlicher Kurs im Vergleich</p></div><div class="tag">V1.1 · Cloud & Datei</div></header>
+<section class="panel" id="cloudPanel">
+<div class="cloudstate"><div><h2>Supabase-Verbindung</h2><p>Geschützter Lesezugriff · automatische Aktualisierung alle 5 Minuten</p></div><div class="tag" id="connectionBadge">Offline</div></div>
+<form id="cloudForm" autocomplete="off">
+<div class="cloudfields" id="cloudFields">
+<label class="field">Projekt-URL<input id="projectUrl" type="url" placeholder="https://projekt.supabase.co" required spellcheck="false"></label>
+<label class="field">Publishable Key<input id="publicKey" type="text" placeholder="sb_publishable_..." required spellcheck="false" autocomplete="off"></label>
+<label class="field">Supabase-Benutzer (E-Mail)<input id="email" type="email" autocomplete="username" required></label>
+<label class="field">Passwort<input id="pass" type="password" autocomplete="current-password" required></label>
+</div>
+<div class="cloudbuttons" id="loginButtons"><button id="login" type="submit">Verbinden</button></div>
+</form>
+<div class="cloudbuttons" id="liveButtons" hidden><button id="refresh" type="button">Jetzt aktualisieren</button><button id="logout" type="button">Abmelden</button></div>
+<div class="cloudstatus" id="cloudStatus" role="status">Noch nicht verbunden. Nur einen Publishable Key verwenden, niemals einen Secret- oder Service-Role-Key.</div>
+<p class="note">URL und öffentlicher Schlüssel werden auf diesem Gerät gespeichert. Zugangsdaten und Sitzung bleiben im Arbeitsspeicher; nach Neuladen erneut anmelden. Im Hintergrund wird die Aktualisierung pausiert.</p>
+</section>
 <section class="panel">
 <div class="actions"><div><h2>Prognosedaten</h2><p>CSV, JSON oder Supabase-Textdatei laden. Die Daten bleiben im Browser.</p></div><div class="actions"><label class="pick">Datei importieren<input type="file" id="file" accept=".csv,.json,.txt,application/json,text/csv,text/plain"></label><button id="export" disabled>CSV exportieren</button></div></div>
 <div id="status" class="status" role="status">Noch keine Daten geladen.</div>
@@ -31,7 +47,7 @@
 <p class="note">Zeitachse: tatsächlicher Zielzeitpunkt der Prognose (UTC). Fehlende Ist-Kurse bleiben leer. Das Band ist eine Modellschätzung, keine Garantie.</p>
 </section>
 <section class="panel"><h2>Neueste Prognosen</h2><div class="tablewrap"><table><thead><tr><th>Zielzeit (UTC)</th><th>Startkurs</th><th>P10</th><th>Median</th><th>P90</th><th>Ist-Kurs</th><th>Treffer</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Keine Daten geladen</td></tr></tbody></table></div><p class="note">Die Tabelle zeigt bis zu 20 der neuesten Prognosen der Auswahl. Der CSV-Export enthält alle gefilterten Zeilen.</p></section>
-<footer>JARVIS · Cloud 4.0 kompatibel · Keine API-Abfragen durch diesen Monitor. Keine automatische Cloud-Verbindung in V1.0.</footer>
+<footer>JARVIS · Cloud 4.0 kompatibel · Keine API-Abfragen durch diesen Monitor. Cloud-Lesezugriff über geschützte Supabase-Funktion. Keine zusätzlichen Markt-API-Aufrufe.</footer>
 </main>
 <script>
 'use strict';
@@ -72,7 +88,7 @@ if(!selection.length){ctx.textAlign='center';ctx.fillText('Warte auf Prognosedat
 const a=selection,l=width<500?62:86,r=width-15,t=18,b=height-39;let vals=[];const band=$('showBand').checked,forecast=$('showForecast').checked,actual=$('showActual').checked,base=$('showBase').checked;
 for(const d of a){if(band)vals.push(d.p10,d.p90);if(forecast)vals.push(d.median);if(actual&&d.actual!==null)vals.push(d.actual);if(base)vals.push(d.price);}
 if(!vals.length){ctx.textAlign='center';ctx.fillText('Keine sichtbare Datenreihe.',width/2,height/2);return;}
-let lo=Math.min(...vals),hi=Math.max(...vals);let pad=(hi-lo||Math.max(Math.abs(hi)*.002,.01))*.07;lo-=pad;hi+=pad;const start=a[0].target,end=a.at(-1).target;
+let lo=vals.reduce((m,v)=>Math.min(m,v),Infinity),hi=vals.reduce((m,v)=>Math.max(m,v),-Infinity);let pad=(hi-lo||Math.max(Math.abs(hi)*.002,.01))*.07;lo-=pad;hi+=pad;const start=a[0].target,end=a.at(-1).target;
 const X=v=>start===end?(l+r)/2:l+(v-start)/(end-start)*(r-l),Y=v=>b-(v-lo)/(hi-lo)*(b-t);geometry={l,r,t,b,X,Y};
 ctx.textAlign='right';for(let i=0;i<=5;i++){let y=t+(b-t)*i/5;ctx.strokeStyle='#24354a';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.fillStyle='#9aacc2';ctx.fillText(fmt(hi-(hi-lo)*i/5),l-7,y+4);}
 const ticks=width<500?3:6;ctx.textAlign='center';for(let i=0;i<ticks;i++){const x=l+(r-l)*i/(ticks-1),d=new Date(start+(end-start)*i/(ticks-1));ctx.fillText(d.toISOString().slice(11,16),x,b+17);ctx.fillText(d.toISOString().slice(5,10),x,b+31);}
@@ -87,5 +103,94 @@ $('chart').addEventListener('pointermove',e=>{if(!geometry||!selection.length)re
 $('chart').addEventListener('pointerleave',()=>{$('tooltip').style.display='none';draw();});
 $('export').onclick=()=>{const fields=['market','model','minutes','asof','zielzeit','price','p10','median','p90','actual'];const lines=selection.map(r=>[r.market,r.model,r.minutes,new Date(r.asof).toISOString(),new Date(r.target).toISOString(),r.price,r.p10,r.median,r.p90,r.actual??''].join(','));const url=URL.createObjectURL(new Blob([fields.join(',')+'\n'+lines.join('\n')],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='JARVIS_'+$('market').value+'_'+$('minutes').value+'_'+$('model').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 new ResizeObserver(()=>draw()).observe($('chartWrap'));draw();
+</script><script>
+'use strict';
+// Credentials are deliberately not persisted. No third-party scripts.
+let session=null, config=null, cursor=null, running=false, lastFetch=0, cloudSource=false;
+const POLL=300000, CONFIG_KEY='jarvis-monitor-v11-public-config';
+function cloudMsg(msg,error=false){$('cloudStatus').textContent=msg;$('cloudStatus').className='cloudstatus'+(error?' error':'');}
+function validatedConfig(url,key){
+ const u=new URL(url.trim());
+ if(u.protocol!=='https:'||!(/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname))||u.port||u.username||u.password||u.search||u.hash||!['','/'].includes(u.pathname))throw Error('Bitte die HTTPS-Projekt-URL von Supabase eingeben.');
+ key=key.trim();if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Nur einen Supabase Publishable Key (sb_publishable_...) verwenden.');
+ return {url:u.origin,key};
+}
+try{const saved=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');if(saved){const c=validatedConfig(saved.url,saved.key);$('projectUrl').value=c.url;$('publicKey').value=c.key;}}catch{}
+function controls(){
+ const connected=!!session;
+ $('cloudFields').hidden=connected;$('loginButtons').hidden=connected;$('liveButtons').hidden=!connected;
+ $('login').disabled=running;$('refresh').disabled=running;$('logout').disabled=running;
+ $('connectionBadge').textContent=connected?'Angemeldet':'Offline';
+ $('file').disabled=connected||running;
+}
+async function request(path,body,access=null,c=config){
+ const headers={'apikey':c.key,'Content-Type':'application/json','Accept':'application/json'};
+ if(access)headers.Authorization='Bearer '+access;
+ const res=await fetch(c.url+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(!res.ok){const err=new Error('HTTP '+res.status);err.status=res.status;throw err;}
+ if(res.status===204)return null;
+ const payload=await res.text();return payload?JSON.parse(payload):null;
+}
+function acceptSession(payload){
+ if(!payload||typeof payload.access_token!=='string'||typeof payload.refresh_token!=='string'||!(Number(payload.expires_in)>0))throw Error('Ungültige Anmeldeantwort.');
+ session={access:payload.access_token,refresh:payload.refresh_token,expires:Date.now()+Number(payload.expires_in)*1000};
+}
+async function renew(){
+ const payload=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh});
+ acceptSession(payload);
+}
+function rowKey(r){return [r.market,r.model,r.minutes,r.asof].join('|');}
+function mergeCloud(existing,raw,serverTime,full){
+ const result=normalize(raw);
+ if(result.ignored)throw Error('Ungültige Cloud-Daten: '+result.ignored+' Zeilen.');
+ const merged=new Map((full?[]:existing).map(r=>[rowKey(r),r]));
+ for(const r of result.rows){const key=rowKey(r),old=merged.get(key);if(!old||r.actual!==null||old.actual===null)merged.set(key,r);}
+ return [...merged.values()].filter(r=>r.asof>=serverTime-48*3600000).sort((a,b)=>a.asof-b.asof);
+}
+function localLogout(msg,error=false){
+ session=null;config=null;cursor=null;lastFetch=0;$('pass').value='';
+ if(cloudSource){data=[];cloudSource=false;updateFilters();$('status').textContent='Cloud-Daten entfernt. Keine Daten geladen.';}
+ controls();cloudMsg(msg,error);
+}
+async function loadCloud(){
+ if(!session)return;
+ lastFetch=Date.now();
+ if(Date.now()>session.expires-60000){try{await renew();}catch(e){if([400,401,403].includes(e.status)){localLogout('Sitzung abgelaufen. Bitte erneut anmelden.',true);return;}throw e;}}
+ const full=cursor===null||Date.now()-Date.parse(cursor)>48*3600000;
+ const args={p_since:full?null:cursor};
+ let result;
+ try{result=await request('/rest/v1/rpc/jarvis_monitor_read',args,session.access);}
+ catch(e){if(e.status===401){try{await renew();result=await request('/rest/v1/rpc/jarvis_monitor_read',args,session.access);}catch(err){if([400,401,403].includes(err.status)){localLogout('Sitzung ungültig oder Zugriff verweigert. Bitte erneut anmelden.',true);return;}throw err;}}else if(e.status===403){localLogout('Dieses Benutzerkonto ist nicht für den Monitor freigeschaltet.',true);return;}else throw e;}
+ const server=Date.parse(result?.server_time);
+ if(!Number.isFinite(server)||!Array.isArray(result?.rows))throw Error('Ungültige Antwort der Monitor-Schnittstelle.');
+ data=mergeCloud(data,result.rows,server,full||!cloudSource);cursor=result.server_time;cloudSource=true;updateFilters();
+ $('status').className='status';$('status').textContent='Supabase · '+data.length.toLocaleString('de-DE')+' Prognosen · '+data.filter(r=>r.actual!==null).length.toLocaleString('de-DE')+' validiert';
+ cloudMsg('Synchronisiert: '+new Date(server).toLocaleString('de-DE')+' · '+result.rows.length.toLocaleString('de-DE')+' übertragene Zeilen · nächster automatischer Abruf in ca. 5 Minuten.');
+}
+async function refreshCloud(){
+ if(running||!session)return;
+ running=true;controls();cloudMsg('Synchronisierung läuft …');
+ try{await loadCloud();}catch(e){cloudMsg('Abruf fehlgeschlagen: '+(e.status?'HTTP '+e.status:e.message)+'. Vorhandene Daten bleiben sichtbar. Automatischer Wiederholungsversuch in ca. 5 Minuten.',true);}finally{running=false;controls();}
+}
+$('cloudForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(running||session)return;running=true;controls();
+ try{
+  config=validatedConfig($('projectUrl').value,$('publicKey').value);
+  const email=$('email').value.trim(),password=$('pass').value;$('pass').value='';
+  cloudMsg('Anmeldung läuft …');
+  acceptSession(await request('/auth/v1/token?grant_type=password',{email,password}));
+  try{localStorage.setItem(CONFIG_KEY,JSON.stringify(config));}catch{}
+  cursor=null;lastFetch=0;controls();
+ }catch(e){config=null;session=null;cloudMsg(e.status?'Anmeldung fehlgeschlagen (HTTP '+e.status+'). Bitte Projekt, Publishable Key und Zugangsdaten prüfen.':e.message,true);}
+ finally{running=false;controls();$('pass').value='';}
+ if(session)await refreshCloud();
+});
+$('refresh').onclick=()=>{if(Date.now()-lastFetch<30000){cloudMsg('Bitte mindestens 30 Sekunden zwischen manuellen Abrufen warten.');return;}refreshCloud();};
+$('logout').onclick=async()=>{if(running||!session)return;running=true;controls();let confirmed=true;
+ try{await request('/auth/v1/logout?scope=local',{},session.access);}catch{confirmed=false;}
+ finally{running=false;localLogout(confirmed?'Abgemeldet.':'Lokal abgemeldet; serverseitige Abmeldung konnte nicht bestätigt werden.',!confirmed);}
+};
+setInterval(()=>{if(!document.hidden&&session&&Date.now()-lastFetch>=POLL)refreshCloud();},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&Date.now()-lastFetch>=POLL)refreshCloud();});
+controls();
 </script></body></html>
-
