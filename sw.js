@@ -1,7 +1,7 @@
 'use strict';
 // Only the public app shell is cached. Never cache requests to Supabase.
 const PREFIX='jarvis-forecast-monitor-shell-';
-const CACHE=PREFIX+'1.2.0';
+const CACHE=PREFIX+'1.3.0';
 const ROOT=new URL(self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png'].map(path=>new URL(path,ROOT).href);
